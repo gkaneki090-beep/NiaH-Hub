@@ -72,7 +72,34 @@ local function achar(raiz, ...)
 	return raiz
 end
 
+-- Cada mapa do Peroxide tem um id, mas o universo e um so. Anoto na primeira vez que reconheco
+local function ehPeroxide()
+	local arquivo = "NiaHHub-universo-peroxide.txt"
+	local certo = game.PlaceId == 9096881148
+	if not certo then
+		local ok, u = pcall(function()
+			return readfile(arquivo)
+		end)
+		if ok and u == tostring(game.GameId) then
+			return true
+		end
+		local foi, info = pcall(function()
+			return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
+		end)
+		certo = foi and type(info) == "table" and string.find(string.lower(tostring(info.Name)), "peroxide", 1, true) ~= nil
+	end
+	if certo then
+		pcall(function()
+			writefile(arquivo, tostring(game.GameId))
+		end)
+	end
+	return certo
+end
+
 local function descobrir()
+	if game.PlaceId == 9096881148 and ehPeroxide() then
+		return "peroxide.lua"
+	end
 	if game.GameId == 3761186887 or (achar(workspace, "Buildings") and achar(workspace, "Entities") and achar(workspace, "Ignored", "Interacts")) then
 		return "apeirophobia.lua"
 	elseif PELO_ID[game.PlaceId] then
@@ -97,6 +124,8 @@ local function descobrir()
 		return "funky-friday.lua"
 	elseif achar(workspace, "RouteGuide") and achar(workspace, "Trucks") then
 		return "truck-driver.lua"
+	elseif ehPeroxide() then
+		return "peroxide.lua"
 	end
 	return nil
 end
