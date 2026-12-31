@@ -59,6 +59,7 @@ local PELO_ID = {
 	[1537690962] = "bee-swarm.lua",
 	[8534845015] = "sakura-stand.lua",
 	[133062995422672] = "truck-driver.lua",
+	[16732694052] = "fisch.lua",
 	[4520749081] = "king-legacy.lua",
 	[6381829480] = "king-legacy.lua",
 	[15759515082] = "king-legacy.lua",
@@ -109,6 +110,8 @@ local function descobrir()
 		return PELO_ID[game.PlaceId]
 	elseif achar(rs, "GameData", "LatestRoom") and achar(workspace, "CurrentRooms") then
 		return "doors.lua"
+	elseif achar(rs, "packages", "Net", "RF/FishingRod/Cast") then
+		return "fisch.lua"
 	elseif achar(rs, "Remotes", "CommF_") then
 		return "blox-fruits.lua"
 	elseif achar(workspace, "Monster", "Mon") and achar(workspace, "AllNPC") then
