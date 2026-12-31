@@ -70,7 +70,9 @@ local function achar(raiz, ...)
 end
 
 local function descobrir()
-	if PELO_ID[game.PlaceId] then
+	if game.GameId == 3761186887 or (achar(workspace, "Buildings") and achar(workspace, "Entities") and achar(workspace, "Ignored", "Interacts")) then
+		return "apeirophobia.lua"
+	elseif PELO_ID[game.PlaceId] then
 		return PELO_ID[game.PlaceId]
 	elseif achar(rs, "GameData", "LatestRoom") and achar(workspace, "CurrentRooms") then
 		return "doors.lua"
