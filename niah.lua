@@ -1,0 +1,114 @@
+-- NiaH Hub: descobre o jogo e baixa so o script dele
+local BASE = "https://raw.githubusercontent.com/gkaneki090-beep/niah-hub/main/"
+
+if not game:IsLoaded() then
+	game.Loaded:Wait()
+end
+local env = (getgenv and getgenv()) or _G
+local rs = game:GetService("ReplicatedStorage")
+local player = game:GetService("Players").LocalPlayer
+
+local function avisar(texto)
+	print("[NiaH Hub] " .. texto)
+	pcall(function()
+		game:GetService("StarterGui"):SetCore("SendNotification", { Title = "NiaH Hub", Text = texto, Duration = 6 })
+	end)
+end
+
+-- Baixa do GitHub e guarda uma copia. Sem internet ou com o GitHub fora do ar, usa a copia
+local function baixar(nome)
+	local copia = "NiaHHub-" .. nome
+	for tentativa = 1, 3 do
+		local ok, codigo = pcall(game.HttpGet, game, BASE .. nome .. "?v=" .. os.time())
+		if ok and type(codigo) == "string" and #codigo > 200 and loadstring(codigo) then
+			pcall(function()
+				writefile(copia, codigo)
+			end)
+			return codigo
+		end
+		task.wait(tentativa)
+	end
+	local ok, codigo = pcall(function()
+		return readfile(copia)
+	end)
+	return ok and codigo or nil
+end
+
+local function abrir(nome)
+	avisar("Abrindo " .. string.gsub(string.gsub(nome, "%.lua$", ""), "%-", " "))
+	local codigo = baixar(nome)
+	local funcao, erro = loadstring(codigo or "")
+	if not codigo or not funcao then
+		avisar("Não consegui baixar " .. nome .. (erro and ": " .. erro or ". Confira a internet"))
+		return
+	end
+	local ok, falha = pcall(funcao)
+	if not ok then
+		avisar("Erro ao abrir: " .. tostring(falha))
+	end
+end
+env.NiaHAbrir = abrir
+
+local PELO_ID = {
+	[2753915549] = "blox-fruits.lua",
+	[4442272183] = "blox-fruits.lua",
+	[7449423635] = "blox-fruits.lua",
+	[1537690962] = "bee-swarm.lua",
+	[8534845015] = "sakura-stand.lua",
+	[133062995422672] = "truck-driver.lua",
+	[7056922815] = "reaper-2.lua",
+	[12634378292] = "reaper-2.lua",
+	[8934886191] = "reaper-2.lua",
+	[12634382039] = "reaper-2.lua",
+}
+
+local function achar(raiz, ...)
+	for _, nome in ipairs({ ... }) do
+		raiz = raiz and raiz:FindFirstChild(nome)
+	end
+	return raiz
+end
+
+local function descobrir()
+	if PELO_ID[game.PlaceId] then
+		return PELO_ID[game.PlaceId]
+	elseif achar(rs, "GameData", "LatestRoom") and achar(workspace, "CurrentRooms") then
+		return "doors.lua"
+	elseif achar(rs, "Remotes", "CommF_") then
+		return "blox-fruits.lua"
+	elseif achar(workspace, "Monster", "Mon") and achar(workspace, "AllNPC") then
+		return "king-legacy.lua"
+	elseif achar(rs, "Remotes", "TakeQuest") and achar(workspace, "Living") and achar(workspace, "NPCs") then
+		return "reaper-2.lua"
+	elseif achar(rs, "StorageRemote", "Slot1") and achar(workspace, "Living") then
+		return "sakura-stand.lua"
+	elseif achar(workspace, "FlowerZones") and achar(workspace, "Honeycombs") then
+		return "bee-swarm.lua"
+	elseif achar(workspace, "Plots") and (achar(rs, "Packages", "Networking") or achar(rs, "Network"))
+		and (achar(rs, "Data", "Guards") or achar(rs, "Directory", "Guards"))
+	then
+		return "steal-an-egg.lua"
+	elseif achar(workspace, "Map", "Stages") and achar(player, "PlayerScripts", "ClientActor") then
+		return "funky-friday.lua"
+	elseif achar(workspace, "RouteGuide") and achar(workspace, "Trucks") then
+		return "truck-driver.lua"
+	end
+	return nil
+end
+
+-- Trocou de mar ou entrou na partida do DOORS: abre de novo sozinho
+local teleporte = queue_on_teleport or (syn and syn.queue_on_teleport) or queueonteleport
+if teleporte and not env.NiaHTeleporte then
+	env.NiaHTeleporte = true
+	pcall(teleporte, 'loadstring(game:HttpGet("' .. BASE .. 'niah.lua"))()')
+end
+
+local arquivo
+for _ = 1, 16 do
+	arquivo = descobrir()
+	if arquivo then
+		break
+	end
+	task.wait(0.5)
+end
+abrir(arquivo or "menu.lua")
