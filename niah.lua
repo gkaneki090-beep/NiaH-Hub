@@ -56,6 +56,7 @@ local PELO_ID = {
 	[85211729168715] = "blox-fruits.lua",
 	[79091703265657] = "blox-fruits.lua",
 	[100117331123089] = "blox-fruits.lua",
+	[109198498098714] = "color-mix.lua",
 	[1537690962] = "bee-swarm.lua",
 	[8534845015] = "sakura-stand.lua",
 	[133062995422672] = "truck-driver.lua",
@@ -159,6 +160,9 @@ local function descobrir()
 	end
 	if game.PlaceId == 9096881148 and ehPeroxide() then
 		return "peroxide.lua"
+	end
+	if game.GameId == 10790264741 then
+		return "color-mix.lua"
 	end
 	if game.GameId == 3761186887 or (achar(workspace, "Buildings") and achar(workspace, "Entities") and achar(workspace, "Ignored", "Interacts")) then
 		return "apeirophobia.lua"
