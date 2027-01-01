@@ -57,6 +57,7 @@ local PELO_ID = {
 	[79091703265657] = "blox-fruits.lua",
 	[100117331123089] = "blox-fruits.lua",
 	[109198498098714] = "color-mix.lua",
+	[6918802270] = "haze-seas.lua",
 	[1537690962] = "bee-swarm.lua",
 	[8534845015] = "sakura-stand.lua",
 	[133062995422672] = "truck-driver.lua",
@@ -170,6 +171,8 @@ local function descobrir()
 		return "pet-simulator-99.lua"
 	elseif game.GameId == 648454481 then
 		return "grand-piece-online.lua"
+	elseif game.GameId == 2644656496 or achar(workspace, "NPC Zones") and achar(workspace, "Npc_Workspace", "QuestGivers") then
+		return "haze-seas.lua"
 	elseif PELO_ID[game.PlaceId] then
 		return PELO_ID[game.PlaceId]
 	elseif achar(rs, "GameData", "LatestRoom") and achar(workspace, "CurrentRooms") then
