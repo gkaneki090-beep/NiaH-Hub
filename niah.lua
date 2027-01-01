@@ -133,7 +133,27 @@ local function ehStandOut()
 	return ok and game.GameId ~= 0 and u == tostring(game.GameId) or achar(workspace, "Game", "Map", "ScrapPlatform") ~= nil
 end
 
+-- A UNIVERSAL TIME: a ilha e o laboratorio podem ser outro lugar do mesmo jogo
+local function ehAUT()
+	local arquivo = "NiaHHub-universo-aut.txt"
+	if game.PlaceId == 5130598377 then
+		pcall(function()
+			writefile(arquivo, tostring(game.GameId))
+		end)
+		return true
+	end
+	local ok, u = pcall(function()
+		return readfile(arquivo)
+	end)
+	return ok and game.GameId ~= 0 and u == tostring(game.GameId)
+		or achar(workspace, "Living") ~= nil and achar(workspace, "NPCS") ~= nil and achar(workspace, "ItemSpawns") ~= nil
+		or achar(rs, "ReplicatedModules", "KnitPackage") ~= nil and achar(workspace, "Living") ~= nil
+end
+
 local function descobrir()
+	if ehAUT() then
+		return "a-universal-time.lua"
+	end
 	if ehStandOut() then
 		return "stand-out.lua"
 	end
