@@ -59,6 +59,7 @@ local PELO_ID = {
 	[1537690962] = "bee-swarm.lua",
 	[8534845015] = "sakura-stand.lua",
 	[133062995422672] = "truck-driver.lua",
+	[2809202155] = "yba.lua",
 	[4855457388] = "demonfall.lua",
 	[5094651510] = "demonfall.lua",
 	[71315343] = "dragon-ball-rage.lua",
@@ -120,6 +121,8 @@ local function descobrir()
 		return "doors.lua"
 	elseif achar(rs, "Remotes", "Async") and achar(rs, "Remotes", "Sync") and achar(workspace, "Npcs") then
 		return "demonfall.lua"
+	elseif achar(workspace, "Item_Spawns", "Items") and achar(workspace, "Living") and achar(workspace, "Dialogues") then
+		return "yba.lua"
 	elseif achar(rs, "packages", "Net", "RF/FishingRod/Cast") then
 		return "fisch.lua"
 	elseif achar(rs, "Remotes", "CommF_") then
