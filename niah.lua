@@ -60,6 +60,12 @@ local PELO_ID = {
 	[8534845015] = "sakura-stand.lua",
 	[133062995422672] = "truck-driver.lua",
 	[2809202155] = "yba.lua",
+	[8737899170] = "pet-simulator-99.lua",
+	[16498369169] = "pet-simulator-99.lua",
+	[17503543197] = "pet-simulator-99.lua",
+	[140403681187145] = "pet-simulator-99.lua",
+	[15502339080] = "pet-simulator-99.lua",
+	[15588442388] = "pet-simulator-99.lua",
 	[4855457388] = "demonfall.lua",
 	[5094651510] = "demonfall.lua",
 	[71315343] = "dragon-ball-rage.lua",
@@ -115,6 +121,8 @@ local function descobrir()
 	end
 	if game.GameId == 3761186887 or (achar(workspace, "Buildings") and achar(workspace, "Entities") and achar(workspace, "Ignored", "Interacts")) then
 		return "apeirophobia.lua"
+	elseif game.GameId == 3317771874 then
+		return "pet-simulator-99.lua"
 	elseif PELO_ID[game.PlaceId] then
 		return PELO_ID[game.PlaceId]
 	elseif achar(rs, "GameData", "LatestRoom") and achar(workspace, "CurrentRooms") then
