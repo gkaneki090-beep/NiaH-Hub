@@ -66,6 +66,9 @@ local PELO_ID = {
 	[140403681187145] = "pet-simulator-99.lua",
 	[15502339080] = "pet-simulator-99.lua",
 	[15588442388] = "pet-simulator-99.lua",
+	[1730877806] = "grand-piece-online.lua",
+	[3978370137] = "grand-piece-online.lua",
+	[7465136166] = "grand-piece-online.lua",
 	[4855457388] = "demonfall.lua",
 	[5094651510] = "demonfall.lua",
 	[71315343] = "dragon-ball-rage.lua",
@@ -123,6 +126,8 @@ local function descobrir()
 		return "apeirophobia.lua"
 	elseif game.GameId == 3317771874 then
 		return "pet-simulator-99.lua"
+	elseif game.GameId == 648454481 then
+		return "grand-piece-online.lua"
 	elseif PELO_ID[game.PlaceId] then
 		return PELO_ID[game.PlaceId]
 	elseif achar(rs, "GameData", "LatestRoom") and achar(workspace, "CurrentRooms") then
