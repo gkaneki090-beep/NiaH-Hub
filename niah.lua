@@ -118,7 +118,25 @@ local function ehPeroxide()
 	return certo
 end
 
+-- STAND OUT: a raid pode ser outro lugar do mesmo jogo. Anoto o universo quando entro no mapa principal
+local function ehStandOut()
+	local arquivo = "NiaHHub-universo-standout.txt"
+	if game.PlaceId == 128828638194450 then
+		pcall(function()
+			writefile(arquivo, tostring(game.GameId))
+		end)
+		return true
+	end
+	local ok, u = pcall(function()
+		return readfile(arquivo)
+	end)
+	return ok and game.GameId ~= 0 and u == tostring(game.GameId) or achar(workspace, "Game", "Map", "ScrapPlatform") ~= nil
+end
+
 local function descobrir()
+	if ehStandOut() then
+		return "stand-out.lua"
+	end
 	if game.PlaceId == 9096881148 and ehPeroxide() then
 		return "peroxide.lua"
 	end
