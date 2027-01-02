@@ -161,7 +161,7 @@ local function descobrir()
 		return "stand-out.lua"
 	end
 	-- Lobby e fases sao lugares diferentes, mas a ficha "StatDisplay" existe em todos
-	if game.PlaceId == 6938803436 or game.PlaceId == 7274690025 or game.PlaceId == 6990129309 or achar(rs, "RemoteFunctions", "MainRemoteFunction") and (achar(workspace, "Folders", "Monsters") or achar(workspace, "GameMap")) then
+	if game.GameId == 2655311011 or game.PlaceId == 6938803436 or game.PlaceId == 7274690025 or game.PlaceId == 6990129309 or achar(rs, "RemoteFunctions", "MainRemoteFunction") and (achar(workspace, "Folders", "Monsters") or achar(workspace, "GameMap")) then
 		return "anime-dimensions.lua"
 	end
 	if game.PlaceId == 9096881148 and ehPeroxide() then
