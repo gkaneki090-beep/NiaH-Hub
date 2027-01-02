@@ -62,6 +62,7 @@ local PELO_ID = {
 	[1537690962] = "bee-swarm.lua",
 	[8534845015] = "sakura-stand.lua",
 	[133062995422672] = "truck-driver.lua",
+	[137228775845999] = "ghost-driver.lua",
 	[2809202155] = "yba.lua",
 	[8737899170] = "pet-simulator-99.lua",
 	[16498369169] = "pet-simulator-99.lua",
@@ -208,6 +209,8 @@ local function descobrir()
 		return "funky-friday.lua"
 	elseif achar(workspace, "RouteGuide") and achar(workspace, "Trucks") then
 		return "truck-driver.lua"
+	elseif achar(workspace, "TrafficFolder") then
+		return "ghost-driver.lua"
 	elseif ehPeroxide() then
 		return "peroxide.lua"
 	end
